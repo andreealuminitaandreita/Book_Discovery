@@ -1,7 +1,23 @@
-import Typography from '@mui/material/Typography'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import Layout from './components/Layout'
+import SearchPage from './pages/SearchPage'
+import BookPage from './pages/BookPage'
+import ReadingListPage from './pages/ReadingListPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
-  return <Typography variant="h1">Book Discovery</Typography>
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<SearchPage />} />
+          <Route path="books/:id" element={<BookPage />} />
+          <Route path="reading-list" element={<ReadingListPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
 }
 
 export default App
