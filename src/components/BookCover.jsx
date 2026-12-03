@@ -4,7 +4,7 @@ import { getCoverUrl } from '../api/openLibrary'
 
 // the cover looks like a real book: rounded right edge,
 // a darker strip on the left for the spine and a soft shadow
-function BookCover({ coverId, title, author }) {
+function BookCover({ coverId, title, author, width = 180 }) {
   const [failed, setFailed] = useState(false)
   const src = getCoverUrl(coverId)
   const showImage = src && !failed
@@ -15,7 +15,7 @@ function BookCover({ coverId, title, author }) {
       sx={{
         position: 'relative',
         width: '100%',
-        maxWidth: 180,
+        maxWidth: width,
         mx: 'auto',
         aspectRatio: '2 / 3',
         borderRadius: '4px 12px 12px 4px',
