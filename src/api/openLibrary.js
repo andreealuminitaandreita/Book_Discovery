@@ -4,6 +4,13 @@ const SEARCH_FIELDS = 'key,title,author_name,first_publish_year,cover_i,edition_
 
 export const PAGE_SIZE = 20
 
+// the fields we can search by, with the label shown in the form
+export const SEARCH_TYPES = [
+  { value: 'title', label: 'Titlu' },
+  { value: 'author', label: 'Autor' },
+  { value: 'subject', label: 'Subiect' },
+]
+
 async function request(url) {
   const response = await fetch(url)
 
