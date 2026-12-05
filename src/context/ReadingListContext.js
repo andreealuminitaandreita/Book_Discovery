@@ -1,4 +1,11 @@
 import { createContext } from 'react'
 
-// shared reading list, filled in by ReadingListProvider
+
 export const ReadingListContext = createContext()
+
+
+export const READING_STATUSES = [
+  { value: 'want', label: 'Vreau să citesc' },
+  { value: 'reading', label: 'Citesc' },
+  { value: 'finished', label: 'Terminată' },
+]
