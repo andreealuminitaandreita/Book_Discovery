@@ -236,8 +236,36 @@ Valorile care lipsesc primesc un text de rezervă la afișare: „Autor necunosc
 
 ## 11. Schimbări pe parcurs
 
-_Se completează în timpul dezvoltării. Fiecare schimbare se adaugă aici, cu data și motivul; secțiunile de mai sus nu se rescriu._
+- **2 dec.** — Am ales un stil modern, cu grena ca și culoare principală și auriu ca accent, bara de sus grena și butoane rotunjite. Planul nu fixa culorile.
+- **3 dec.** — Lista tipurilor de căutare (`SEARCH_TYPES`) stă în `api/openLibrary.js`, nu în componenta formularului, pentru că regula de lint `only-export-components` nu permite exportul de constante din fișierele de componente.
+- **3 dec.** — Pagina de căutare are o bandă grena cu formularul în ea. Cărțile fără copertă primesc o copertă desenată, cu titlul și autorul, iar coperțile arată ca niște cărți (umbră pe cotor, ridicare la hover).
+- **4 dec.** — Planul spunea că lista de lectură folosește `useReducer` și `useLocalStorage`. În cod, funcția reducer (`readingListReducer`) este aplicată prin setter-ul din `useLocalStorage`, ca fiecare schimbare să fie salvată automat și sincronizată între taburi. Cerința „Context sau useReducer” este acoperită de context.
+- **4 dec.** — Contextul este împărțit în trei fișiere (`ReadingListContext.js`, `ReadingListProvider.jsx`, `hooks/useReadingList.js`), din cauza aceleiași reguli de lint. `BookCover` a primit prop-ul `width`, ca pe pagina cărții coperta să fie mai mare.
+- **5 dec.** — Am implementat și filtrarea listei după status, care era opțională în plan. Numerele de la filtre sunt calculate din listă, nu salvate separat.
 
 ## 12. Dovada finalizării
 
-_Se completează la final: capturi de ecran pe desktop și pe telefon pentru fiecare pagină și o comparație între plan și rezultatul final._
+### Capturi de ecran
+
+| Pagina | Desktop | Telefon |
+|---|---|---|
+| Căutare | ![](screenshots/cautare-desktop.png) | ![](screenshots/cautare-telefon.png) |
+| Pagina cărții | ![](screenshots/carte-desktop.png) | ![](screenshots/carte-telefon.png) |
+| Lista mea | ![](screenshots/lista-desktop.png) | ![](screenshots/lista-telefon.png) |
+| Pagina „nu există” | ![](screenshots/404-desktop.png) | – |
+
+### Plan față de rezultat
+
+| Din plan | Rezultat |
+|---|---|
+| Căutare după titlu, autor sau subiect, cu paginare |  realizat |
+| Carduri cu copertă, titlu, autori, an |  realizat (plus numărul de ediții) |
+| Pagina cărții cu descriere, subiecte și ediții |  realizat (cel mult 10 ediții) |
+| Adăugare și scoatere din listă |  realizat |
+| Trei statusuri |  realizat |
+| Notă 1–5 stele și notiță personală |  realizat (notița are maximum 500 de caractere și contor) |
+| Copertă și texte de rezervă |  realizat |
+| Stări de încărcare, gol și eroare |  realizat |
+| Pagină „nu există” |  realizat (rute necunoscute și id-uri inexistente) |
+| Opțional: filtrare după status |  realizat |
+| Opțional: sortare |  nerealizat |
